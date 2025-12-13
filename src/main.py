@@ -2,17 +2,16 @@
 import mysql.connector
 from datetime import datetime
 
-# ---------- DB CONNECTION ----------
 def get_db():
     return mysql.connector.connect(
         host="127.0.0.1",
         port="3308",
         user="root",
-        password="Lolo99887",        # isi kalau ada password MySQL
+        password="Lolo99887",       
         database="cinema_db"
     )
 
-# ---------- UTIL ----------
+
 def input_int(prompt):
     val = input(prompt)
     try:
@@ -20,7 +19,7 @@ def input_int(prompt):
     except:
         return None
 
-# ---------- CUSTOMER ----------
+
 def add_customer():
     name = input("Customer name: ")
     email = input("Email: ")
@@ -60,7 +59,7 @@ def delete_customer():
     print(cur.rowcount, "row(s) deleted")
     cur.close(); conn.close()
 
-# ---------- MOVIE ----------
+
 def add_movie():
     title = input("Movie title: ")
     conn = get_db(); cur = conn.cursor()
@@ -95,7 +94,7 @@ def delete_movie():
     print(cur.rowcount, "deleted")
     cur.close(); conn.close()
 
-# ---------- MALL ----------
+
 def add_mall():
     name = input("Mall name: ")
     conn = get_db(); cur = conn.cursor()
@@ -111,7 +110,7 @@ def view_malls():
         print(r)
     cur.close(); conn.close()
 
-# ---------- STUDIO ----------
+
 def add_studio():
     name = input("Studio name (e.g. Studio1): ")
     view_malls()
@@ -130,7 +129,7 @@ def view_studios():
         print(r)
     cur.close(); conn.close()
 
-# ---------- SCHEDULE ----------
+
 def add_schedule():
     view_movies(); view_studios()
     mid = input_int("Movie id: ")
@@ -158,7 +157,7 @@ def view_schedules():
         print(r)
     cur.close(); conn.close()
 
-# ---------- SEAT ----------
+
 def add_seat():
     view_studios()
     sid = input_int("Studio id for seat: ")
@@ -183,7 +182,7 @@ def view_seats_by_schedule():
         print(s)
     cur.close(); conn.close()
 
-# ---------- PAYMENT METHOD ----------
+
 def add_payment_method():
     name = input("Payment method name: ")
     conn = get_db(); cur = conn.cursor()
@@ -197,7 +196,7 @@ def view_payment_methods():
     for r in cur.fetchall(): print(r)
     cur.close(); conn.close()
 
-# ---------- TICKET (booking) ----------
+
 def create_ticket_booking():
     # 1) choose customer
     view_customers()
@@ -258,7 +257,7 @@ def view_tickets():
         print(r)
     cur.close(); conn.close()
 
-# ---------- MENUS ----------
+
 def customer_menu():
     while True:
         print("\n--- CUSTOMER MENU ---")
@@ -363,7 +362,7 @@ def ticket_menu():
         elif ch == "3": break
         else: print("Invalid")
 
-# ---------- MAIN ----------
+
 def main_menu():
     while True:
         print("\n=== MAIN MENU ===")
